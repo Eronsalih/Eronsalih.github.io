@@ -1,0 +1,18 @@
+# Pods come and go and change IPs. The Service gives them one stable address and
+# load-balances across the Pods that are Ready.
+apiVersion: v1
+kind: Service
+metadata:
+  name: eron-portfolio
+  namespace: eron-portfolio
+  labels:
+    app.kubernetes.io/name: eron-portfolio
+spec:
+  type: NodePort # reachable from outside the cluster through the Minikube node
+  selector:
+    app.kubernetes.io/name: eron-portfolio
+  ports:
+    - name: http
+      port: 8080 # the Service port
+      targetPort: http # the container port named "http" (8080)
+      nodePort: 30080

@@ -1,0 +1,70 @@
+# The Deployment keeps 2 identical Pods running and replaces them gradually on updates.
+# It creates and manages a ReplicaSet, which in turn creates the Pods.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: eron-portfolio
+  namespace: eron-portfolio
+  labels:
+    app.kubernetes.io/name: eron-portfolio
+spec:
+  replicas: 2
+  revisionHistoryLimit: 5 # old ReplicaSets kept so "rollout undo" works
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: eron-portfolio # must match the Pod template labels below
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1 # at most 1 extra Pod during an update
+      maxUnavailable: 0 # never drop below 2 ready Pods: no downtime
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: eron-portfolio
+    spec:
+      containers:
+        - name: web
+          image: eron-portfolio:1.0.0
+          imagePullPolicy: IfNotPresent # the image is loaded into Minikube, not pulled from a registry
+          ports:
+            - name: http
+              containerPort: 8080 # same port as nginx.conf, Dockerfile and compose.yaml
+          # Liveness: if this fails, Kubernetes restarts the container.
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 2
+            failureThreshold: 3
+          # Readiness: a Pod receives traffic only while this succeeds.
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 2
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 3
+          resources:
+            requests: # what the scheduler reserves
+              cpu: 50m
+              memory: 32Mi
+            limits: # hard ceiling
+              cpu: 200m
+              memory: 128Mi
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 101 # the "nginx" user of the unprivileged image
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ['ALL']
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp # Nginx needs a writable /tmp (pid file, temp data)
+      volumes:
+        - name: tmp
+          emptyDir: {}

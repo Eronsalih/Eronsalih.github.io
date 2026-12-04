@@ -1,0 +1,7 @@
+# A namespace groups this app's resources and keeps them apart from anything else in the cluster.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: eron-portfolio
+  labels:
+    app.kubernetes.io/name: eron-portfolio
