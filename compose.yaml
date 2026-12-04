@@ -1,0 +1,16 @@
+# Local run: docker compose up -d --build   ->   http://localhost:8080
+services:
+  portfolio:
+    build: .
+    image: eron-portfolio:1.0.0
+    container_name: eron-portfolio
+    ports:
+      - '8080:8080' # host:container - the same 8080 used by Nginx, the Dockerfile and Kubernetes
+    restart: unless-stopped
+    read_only: true # the site is static, so the container filesystem can be read-only
+    tmpfs:
+      - /tmp # Nginx needs a writable /tmp for its pid file and temp data
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
