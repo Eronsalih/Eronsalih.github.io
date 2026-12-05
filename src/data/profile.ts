@@ -2,7 +2,7 @@
 // (phone number, street address) are intentionally NOT here until approved.
 export const profile = {
   name: 'Eron Salihu',
-  title: 'Software Developer | DevOps & Cloud Engineer',
+  title: 'Software Developer | Cloud & DevOps Engineer',
   email: 'eronsalihu19@gmail.com',
   location: 'Kosovo',
   github: 'https://github.com/Eronsalih',

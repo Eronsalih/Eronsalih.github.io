@@ -6,7 +6,7 @@ export interface NavItem {
 }
 
 export const navItems: NavItem[] = [
-  { label: 'Home', path: '/', title: 'Eron Salihu | Software Developer, DevOps & Cloud Engineer' },
+  { label: 'Home', path: '/', title: 'Eron Salihu | Software Developer, Cloud & DevOps Engineer' },
   { label: 'About', path: '/about', title: 'About | Eron Salihu' },
   { label: 'Skills', path: '/skills', title: 'Skills | Eron Salihu' },
   { label: 'Projects', path: '/projects', title: 'Projects | Eron Salihu' },

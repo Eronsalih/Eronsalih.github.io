@@ -21,6 +21,7 @@ export type IconKey =
   | 'python'
   | 'fastapi'
   | 'postgresql'
+  | 'mongodb'
   | 'windows'
   | 'azure'
   | 'aws'

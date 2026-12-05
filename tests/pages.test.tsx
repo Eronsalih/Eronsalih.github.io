@@ -6,7 +6,7 @@ describe('Home page', () => {
     await renderApp()
     expect(screen.getByRole('heading', { level: 1, name: 'Eron Salihu' })).toBeInTheDocument()
     expect(
-      within(screen.getByRole('main')).getByText('Software Developer | DevOps & Cloud Engineer'),
+      within(screen.getByRole('main')).getByText('Software Developer | Cloud & DevOps Engineer'),
     ).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'View Projects' })).toHaveAttribute('href', '/projects')
     expect(screen.getByRole('link', { name: 'Explore Skills' })).toHaveAttribute('href', '/skills')
