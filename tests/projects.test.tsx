@@ -72,10 +72,18 @@ describe('DevOps page', () => {
   })
 
   it('only claims what has been built and verified', async () => {
-    // Update this list as each phase is verified (Kubernetes, CI/CD, Pages come later).
+    // Update this list only when a topic has been built and verified.
     const implemented = devopsTopics.filter((t) => t.status === 'Implemented').map((t) => t.id)
-    expect(implemented).toEqual(['containerization', 'orchestration', 'health'])
+    expect(implemented).toEqual([
+      'containerization',
+      'orchestration',
+      'cicd',
+      'configuration',
+      'health',
+      'deployment',
+      'documentation',
+    ])
     expect(localDiagram.status).toBe('Implemented')
-    expect(publicDiagram.status).toBe('Planned')
+    expect(publicDiagram.status).toBe('Implemented')
   })
 })

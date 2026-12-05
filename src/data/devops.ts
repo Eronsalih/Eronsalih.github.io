@@ -1,8 +1,8 @@
 import type { ArchitectureDiagramData, DevOpsTopic } from '@/types'
 
 // This page presents the portfolio itself as a DevOps project.
-// IMPORTANT: statuses start as "Planned" and are switched to "Implemented" only after each part has
-// actually been built and verified (Docker, Kubernetes, CI/CD, GitHub Pages).
+// IMPORTANT: a status is "Implemented" only after that part has been built and verified.
+// "Security considerations" stays "Planned" until `npm audit` runs in the pipeline.
 
 export const localDiagram: ArchitectureDiagramData = {
   title: 'Local infrastructure (development and practice)',
@@ -92,7 +92,7 @@ export const localDiagram: ArchitectureDiagramData = {
 export const publicDiagram: ArchitectureDiagramData = {
   title: 'Public deployment (production)',
   caption: 'Production is static hosting only. GitHub Pages does not run Docker or Kubernetes.',
-  status: 'Planned',
+  status: 'Implemented',
   stages: [
     {
       title: 'Local',
@@ -218,7 +218,7 @@ export const devopsTopics: DevOpsTopic[] = [
   {
     id: 'cicd',
     title: 'CI/CD automation',
-    status: 'Planned',
+    status: 'Implemented',
     summary: 'Every change is validated before it is published.',
     points: [
       'Continuous Integration checks the code: lint, type check, tests, build.',
@@ -229,7 +229,7 @@ export const devopsTopics: DevOpsTopic[] = [
   {
     id: 'configuration',
     title: 'Infrastructure configuration',
-    status: 'Planned',
+    status: 'Implemented',
     summary: 'Infrastructure described as files in the repository.',
     points: [
       'nginx.conf, Dockerfile, compose.yaml and Kubernetes manifests live in Git.',
@@ -249,7 +249,7 @@ export const devopsTopics: DevOpsTopic[] = [
   {
     id: 'deployment',
     title: 'Deployment strategy',
-    status: 'Planned',
+    status: 'Implemented',
     summary: 'Two environments with different jobs.',
     points: [
       'Docker and Kubernetes are for local development, practice and testing.',
@@ -271,7 +271,7 @@ export const devopsTopics: DevOpsTopic[] = [
   {
     id: 'documentation',
     title: 'Engineering documentation',
-    status: 'Planned',
+    status: 'Implemented',
     summary: 'The repository explains itself.',
     points: [
       'A README covering setup, Docker, Kubernetes and deployment.',

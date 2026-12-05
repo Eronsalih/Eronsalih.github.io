@@ -3,6 +3,7 @@ import { Badge, type BadgeTone } from '@/components/common/Badge'
 import { Card } from '@/components/common/Card'
 import { Container } from '@/components/common/Container'
 import { PageHeader } from '@/components/common/PageHeader'
+import { PageMeta } from '@/components/common/PageMeta'
 import { devopsTopics, localDiagram, publicDiagram } from '@/data/devops'
 import type { ProjectStatus } from '@/types'
 
@@ -15,6 +16,10 @@ const tone: Record<ProjectStatus, BadgeTone> = {
 export default function DevOps() {
   return (
     <>
+      <PageMeta
+        title="DevOps"
+        description="This portfolio as a DevOps project: Docker, Kubernetes, GitHub Actions CI/CD and GitHub Pages."
+      />
       <PageHeader
         title="Engineering Beyond the Code"
         subtitle="This portfolio is also a DevOps project: containers, automation, local orchestration and a free production deployment."

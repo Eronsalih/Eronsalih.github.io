@@ -1,6 +1,7 @@
 import { useRef, useState, type KeyboardEvent } from 'react'
 import { Container } from '@/components/common/Container'
 import { PageHeader } from '@/components/common/PageHeader'
+import { PageMeta } from '@/components/common/PageMeta'
 import { ProjectDetail } from '@/components/projects/ProjectDetail'
 import { projects } from '@/data/projects'
 
@@ -34,6 +35,10 @@ export default function Projects() {
 
   return (
     <>
+      <PageMeta
+        title="Projects"
+        description="Full-stack and DevOps projects: TAVORA POS, Inspire-Ink and a FastAPI microservices app."
+      />
       <PageHeader
         title="Projects"
         subtitle="Real engineering projects. Implemented work, work in progress and roadmap items are kept separate."

@@ -1,6 +1,7 @@
 import { Card } from '@/components/common/Card'
 import { Container } from '@/components/common/Container'
 import { PageHeader } from '@/components/common/PageHeader'
+import { PageMeta } from '@/components/common/PageMeta'
 import { ProfilePhoto } from '@/components/common/ProfilePhoto'
 import { learning } from '@/data/learning'
 import { profile } from '@/data/profile'
@@ -40,6 +41,10 @@ const blocks = [
 export default function About() {
   return (
     <>
+      <PageMeta
+        title="About"
+        description="Background, mindset and goals of Eron Salihu, a software developer moving into Cloud and DevOps."
+      />
       <PageHeader title="About" subtitle="Background, mindset and goals." />
       <Container className="grid gap-10 py-12 lg:grid-cols-[1fr_280px]">
         <div className="space-y-4">

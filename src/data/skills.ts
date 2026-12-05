@@ -392,17 +392,14 @@ export const skills: Skill[] = [
     category: 'databases',
     icon: 'mongodb',
     description: 'Document database: adding data with the MongoDB shell.',
-    status: 'Practical Experience',
+    status: 'Foundational Knowledge',
     topics: [
       'Document database fundamentals',
       'Collections and documents',
       'insertOne',
       'insertMany',
     ],
-    practicalExperience: [
-      'Adds a single document (for example a user) with insertOne.',
-      'Adds several documents at once with insertMany.',
-    ],
+    practicalExperience: [],
     relatedProjects: [],
   },
 ]

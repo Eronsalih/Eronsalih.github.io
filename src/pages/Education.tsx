@@ -3,11 +3,13 @@ import { Badge } from '@/components/common/Badge'
 import { Card } from '@/components/common/Card'
 import { Container } from '@/components/common/Container'
 import { PageHeader } from '@/components/common/PageHeader'
+import { PageMeta } from '@/components/common/PageMeta'
 import { education } from '@/data/education'
 
 export default function Education() {
   return (
     <>
+      <PageMeta title="Education" description="Education and certifications of Eron Salihu." />
       <PageHeader
         title="Education & Certifications"
         subtitle="Formal education and professional training."

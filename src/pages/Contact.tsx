@@ -3,12 +3,17 @@ import { GithubIcon, LinkedinIcon } from '@/components/common/BrandIcons'
 import { Card } from '@/components/common/Card'
 import { Container } from '@/components/common/Container'
 import { PageHeader } from '@/components/common/PageHeader'
+import { PageMeta } from '@/components/common/PageMeta'
 import { profile } from '@/data/profile'
 
 export default function Contact() {
   const link = 'font-medium text-accent hover:underline'
   return (
     <>
+      <PageMeta
+        title="Contact"
+        description="Get in touch with Eron Salihu by email, GitHub or LinkedIn."
+      />
       <PageHeader title="Contact" subtitle="The best way to reach me is by email." />
       <Container className="grid gap-4 py-12 sm:grid-cols-2">
         <Card className="flex items-start gap-4">

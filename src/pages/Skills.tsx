@@ -3,6 +3,7 @@ import { Badge } from '@/components/common/Badge'
 import { Card } from '@/components/common/Card'
 import { Container } from '@/components/common/Container'
 import { PageHeader } from '@/components/common/PageHeader'
+import { PageMeta } from '@/components/common/PageMeta'
 import { SkillCard } from '@/components/skills/SkillCard'
 import { SkillFilters } from '@/components/skills/SkillFilters'
 import { SkillModal } from '@/components/skills/SkillModal'
@@ -22,6 +23,10 @@ export default function Skills() {
 
   return (
     <>
+      <PageMeta
+        title="Skills"
+        description="Cloud, DevOps and development skills, with practical experience clearly separated from foundational knowledge."
+      />
       <PageHeader
         title="My Engineering Toolkit"
         subtitle="Technologies, infrastructure, automation, and engineering capabilities."
