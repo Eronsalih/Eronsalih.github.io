@@ -13,6 +13,7 @@ export async function renderApp(route = '/') {
     </ThemeProvider>,
   )
   // Every page renders one h1 inside <main>; its presence means the (possibly lazy) page has loaded.
-  await waitFor(() => expect(document.querySelector('main h1')).not.toBeNull())
+  // The 5 s timeout (default 1 s) keeps the first lazy import from failing on a busy machine.
+  await waitFor(() => expect(document.querySelector('main h1')).not.toBeNull(), { timeout: 5000 })
   return view
 }

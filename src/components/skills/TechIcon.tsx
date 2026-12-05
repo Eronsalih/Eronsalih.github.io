@@ -9,6 +9,7 @@ import {
   siJavascript,
   siKubernetes,
   siLinux,
+  siMongodb,
   siNginx,
   siPostgresql,
   siPython,
@@ -53,6 +54,7 @@ const brand: Partial<Record<IconKey, { path: string }>> = {
   python: siPython,
   fastapi: siFastapi,
   postgresql: siPostgresql,
+  mongodb: siMongodb,
 }
 const fallback: Partial<Record<IconKey, LucideIcon>> = {
   windows: Monitor,

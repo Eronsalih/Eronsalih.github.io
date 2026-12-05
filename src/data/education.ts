@@ -13,6 +13,6 @@ export const education: EducationItem[] = [
     id: 'high-school',
     kind: 'education',
     title: 'High School Diploma',
-    location: 'Gjilan, Kosovo',
+    location: 'Kosovo',
   },
 ]

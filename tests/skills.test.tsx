@@ -22,16 +22,16 @@ describe('skills data integrity', () => {
     }
   })
 
-  it('lists AWS Database Services as currently learning and Kubernetes as local only', async () => {
-    expect(skills.find((s) => s.id === 'aws-databases')?.status).toBe('Currently Learning')
+  it('has no AWS skill and flags Kubernetes as local only', async () => {
+    expect(skills.some((s) => /aws|amazon/i.test(s.id + s.name))).toBe(false)
     expect(skills.find((s) => s.id === 'kubernetes')?.scopeNote).toMatch(/local/i)
   })
 })
 
 describe('filterSkills', () => {
   it('filters by group, status and search text together', async () => {
-    expect(filterSkills(skills, 'cloud', '').map((s) => s.id)).toEqual(['azure', 'aws'])
-    expect(filterSkills(skills, 'learning', '').map((s) => s.id)).toEqual(['aws-databases'])
+    expect(filterSkills(skills, 'cloud', '').map((s) => s.id)).toEqual(['azure'])
+    expect(filterSkills(skills, 'learning', '')).toEqual([])
     expect(filterSkills(skills, 'devops', 'ReplicaSets').map((s) => s.id)).toEqual(['kubernetes'])
     expect(filterSkills(skills, 'cloud', 'docker')).toEqual([])
   })
@@ -56,7 +56,6 @@ describe('Skills page', () => {
   it('shows only learning items under Currently Learning', async () => {
     await renderApp('/skills')
     await userEvent.click(screen.getByRole('button', { name: 'Currently Learning' }))
-    expect(screen.getByRole('button', { name: /AWS Database Services/ })).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /Microsoft Azure/ })).not.toBeInTheDocument()
   })
 

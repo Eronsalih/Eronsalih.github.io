@@ -3,7 +3,7 @@ services:
   portfolio:
     build: .
     image: eron-portfolio:1.0.0
-    container_name: eron-portfolio
+    container_name: eron-portfolio-web # "eron-portfolio" is already taken by the Minikube node container
     ports:
       - '8080:8080' # host:container - the same 8080 used by Nginx, the Dockerfile and Kubernetes
     restart: unless-stopped

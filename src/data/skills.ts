@@ -16,7 +16,6 @@ export const categories: SkillCategory[] = [
   { id: 'web-servers', label: 'Web Servers', group: 'devops' },
   { id: 'kubernetes', label: 'Kubernetes', group: 'devops' },
   { id: 'azure', label: 'Microsoft Azure', group: 'cloud' },
-  { id: 'aws', label: 'Amazon Web Services (AWS)', group: 'cloud' },
   { id: 'frontend', label: 'Frontend Development', group: 'development' },
   { id: 'backend', label: 'Backend Development', group: 'development' },
   { id: 'databases', label: 'Databases', group: 'databases' },
@@ -187,7 +186,7 @@ export const skills: Skill[] = [
     category: 'web-servers',
     icon: 'nginx',
     description: 'Serving static frontends and understanding reverse proxies.',
-    status: 'Foundational Knowledge',
+    status: 'Practical Experience',
     topics: [
       'Web server fundamentals',
       'Static file serving',
@@ -197,7 +196,9 @@ export const skills: Skill[] = [
       'Containerized web servers',
       'Frontend application hosting',
     ],
-    practicalExperience: [],
+    practicalExperience: [
+      'Serves this portfolio as a static site from an unprivileged Nginx container, with a /healthz endpoint, security headers and cache rules.',
+    ],
     relatedProjects: [],
   },
   {
@@ -206,7 +207,7 @@ export const skills: Skill[] = [
     category: 'kubernetes',
     icon: 'kubernetes',
     description: 'Container orchestration concepts, practised on a local Minikube cluster.',
-    status: 'Foundational Knowledge',
+    status: 'Practical Experience',
     scopeNote:
       'Local learning and lab practice with Minikube and kubectl. No production Kubernetes experience is claimed.',
     topics: [
@@ -237,7 +238,11 @@ export const skills: Skill[] = [
       'Minikube',
       'kubectl',
     ],
-    practicalExperience: [],
+    practicalExperience: [
+      'Ran this portfolio locally on Minikube: namespace, Deployment with 2 replicas, NodePort Service.',
+      'Configured liveness and readiness probes, resource requests and limits.',
+      'Practised scaling, rolling updates, rollbacks and self-healing (deleting a Pod) on the local cluster.',
+    ],
     relatedProjects: [],
   },
   {
@@ -262,26 +267,6 @@ export const skills: Skill[] = [
       'Deployed containerized applications to Azure Linux VMs from GitHub Actions over SSH (Inspire-Ink, FastAPI Microservices App).',
     ],
     relatedProjects: ['inspire-ink', 'fastapi-microservices'],
-  },
-  {
-    id: 'aws',
-    name: 'Amazon Web Services',
-    category: 'aws',
-    icon: 'aws',
-    description: 'Core AWS cloud, identity and security fundamentals.',
-    status: 'Foundational Knowledge',
-    topics: [
-      'AWS Cloud fundamentals',
-      'AWS infrastructure fundamentals',
-      'Identity and Access Management (IAM)',
-      'IAM Users',
-      'IAM Groups',
-      'IAM Roles',
-      'IAM Policies',
-      'AWS security fundamentals',
-    ],
-    practicalExperience: [],
-    relatedProjects: [],
   },
   {
     id: 'html5',
@@ -402,15 +387,22 @@ export const skills: Skill[] = [
     relatedProjects: ['inspire-ink'],
   },
   {
-    id: 'aws-databases',
-    name: 'AWS Database Services',
+    id: 'mongodb',
+    name: 'MongoDB',
     category: 'databases',
-    icon: 'awsdb',
-    description: 'Managed database services on AWS.',
-    status: 'Currently Learning',
-    scopeNote: 'Currently studying. No completion of specific AWS database services is claimed.',
-    topics: ['AWS Database Services overview'],
-    practicalExperience: [],
+    icon: 'mongodb',
+    description: 'Document database: adding data with the MongoDB shell.',
+    status: 'Practical Experience',
+    topics: [
+      'Document database fundamentals',
+      'Collections and documents',
+      'insertOne',
+      'insertMany',
+    ],
+    practicalExperience: [
+      'Adds a single document (for example a user) with insertOne.',
+      'Adds several documents at once with insertMany.',
+    ],
     relatedProjects: [],
   },
 ]
